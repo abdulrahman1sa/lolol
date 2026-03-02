@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقودك الذكي | تحليل العقود بالذكاء الاصطناعي</title>
+    <meta name="description"
+        content="منصة متطورة لتحليل العقود وكشف المخاطر القانونية فورياً — ملخص شامل وتحذيرات ذكية">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- ═══════════════ ANIMATED BACKGROUND ═══════════════ -->
+    <canvas id="bg-canvas"></canvas>
+    <div class="orb-alt"></div>
+
+    <!-- ═══════════════ NAVBAR ═══════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">⚖</div>
+                عقودك <span class="logo-gold">الذكي</span>
+            </a>
+            <div class="nav-links">
+                <a href="#how" class="nav-link">كيف يعمل؟</a>
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#faq" class="nav-link">الأسئلة الشائعة</a>
+                <a href="#terms" class="nav-link">الشروط والأحكام</a>
+                <a href="#pricing" class="nav-link">الأسعار</a>
+                <a href="#analyzer" class="btn-primary">ابدأ التحليل</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ═══════════════ HERO ═══════════════ -->
+    <header class="hero">
+        <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            مدعوم بأحدث نماذج الذكاء الاصطناعي
+        </div>
+        <h1>
+            حلّل عقودك<br>
+            <span class="g">باحترافية فائقة</span>
+        </h1>
+        <p>
+            ارفع أي عقد أو مستند قانوني واحصل على ملخص شامل وكشف فوري<br>
+            للبنود الخطيرة وتوصيات ذكية — في أقل من 30 ثانية.
+        </p>
+        <div class="hero-btns">
+            <a href="#analyzer" class="btn-primary" style="font-size:1rem;padding:0.75rem 2rem;">↑ ارفع عقدك الآن</a>
+            <a href="#how" class="btn-outline" style="font-size:1rem;padding:0.75rem 2rem;">كيف يعمل؟</a>
+        </div>
+        <div class="hero-stats">
+            <div class="stat"><span class="num">+٥٠٠٠</span><span class="lbl">عقد محلل</span></div>
+            <div class="stat"><span class="num">٩٨٪</span><span class="lbl">دقة التحليل</span></div>
+            <div class="stat"><span class="num">٣٠ث</span><span class="lbl">متوسط وقت التحليل</span></div>
+        </div>
+    </header>
+
+    <!-- ═══════════════ ANALYZER ═══════════════ -->
+    <section class="section" id="analyzer">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">جرّبه الآن</span>
+                <h2>محلل العقود الذكي</h2>
+                <p>ارفع عقدك أو اختر نموذجاً جاهزاً للتجربة الفورية</p>
+            </div>
+
+            <div class="analyzer-box">
+
+                <!-- UPLOAD PANEL -->
+                <div class="upload-panel" id="uploadPanel">
+                    <div class="drop-zone" id="dropZone">
+                        <div class="drop-icon">📄</div>
+                        <h3>اسحب ملف العقد هنا</h3>
+                        <p>يدعم PDF · DOCX · JPG · PNG — حد أقصى 15MB</p>
+                        <button class="btn-primary" id="browseBtn">تصفح الملفات</button>
+                        <input type="file" id="fileInput" accept=".pdf,.docx,.doc,.png,.jpg" hidden>
+                    </div>
+
+                    <div id="fileSelected" style="display:none; margin-bottom:1.5rem;">
+                        <div class="file-row">
+                            <span style="font-size:1.4rem">📄</span>
+                            <span class="file-name-text" id="fileNameText">—</span>
+                            <button class="btn-remove" id="removeFileBtn" title="حذف">✕</button>
+                        </div>
+                        <button class="btn-analyze-big" id="analyzeBtn">بدء التحليل الذكي ⚡</button>
+                    </div>
+
+                    <div class="samples-row">
+                        <p>أو جرّب مثالاً جاهزاً:</p>
+                        <div class="samples-btns">
+                            <button class="sample-btn" data-type="employment">📋 عقد عمل</button>
+                            <button class="sample-btn" data-type="rent">🏠 عقد إيجار</button>
+                            <button class="sample-btn" data-type="service">🤝 عقد خدمات</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LOADING PANEL -->
+                <div class="loading-panel" id="loadingPanel">
+                    <div class="spinner"></div>
+                    <h3 style="margin-bottom:2rem;">جاري تحليل العقد...</h3>
+                    <div class="loading-steps">
+                        <div class="loading-step active" id="ls1">
+                            <div class="step-dot"></div>
+                            <span>قراءة المستند وتحليل النص</span>
+                        </div>
+                        <div class="loading-step" id="ls2">
+                            <div class="step-dot"></div>
+                            <span>استخراج البنود الرئيسية</span>
+                        </div>
+                        <div class="loading-step" id="ls3">
+                            <div class="step-dot"></div>
+                            <span>تحديد المخاطر والتحذيرات</span>
+                        </div>
+                        <div class="loading-step" id="ls4">
+                            <div class="step-dot"></div>
+                            <span>إعداد التقرير النهائي</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIMIT PANEL -->
+                <div class="limit-panel" id="limitPanel" style="display:none; text-align:center; padding: 4rem 2rem;">
+                    <div style="font-size: 4rem; margin-bottom: 1rem;">💼</div>
+                    <h3 style="font-size: 1.8rem; color: var(--text-drk); margin-bottom: 1rem;">لقد استنفدت رصيدك
+                        المجاني</h3>
+                    <p
+                        style="color: var(--text-mut); margin-bottom: 2rem; max-width: 400px; margin-left: auto; margin-right: auto; line-height: 1.6;">
+                        لقد وصلت للحد الأقصى (مراجعتين مجانيتين). للاستفادة من ميزات التحليل المتقدم وعدد لا محدود من
+                        العقود، قم بالاشتراك الآن.
+                    </p>
+                    <a href="https://wa.me/966509567267" target="_blank" class="btn-primary"
+                        style="background:#25D366; box-shadow: 0 8px 24px rgba(37,211,102,0.3); font-size: 1.1rem; padding: 1rem 2.5rem;">
+                        <span style="font-size:1.2rem; vertical-align:middle; margin-left:8px;">💬</span> اشترك عبر
+                        واتساب
+                    </a>
+                </div>
+
+                <!-- RESULTS DASHBOARD -->
+                <div class="results-panel" id="resultsPanel">
+                    <div class="dash-grid">
+
+                        <!-- Sidebar -->
+                        <div class="dash-sidebar">
+                            <div class="score-wrap">
+                                <span class="score-label">مؤشر سلامة العقد</span>
+                                <div class="score-ring">
+                                    <svg viewBox="0 0 120 120">
+                                        <circle class="score-track" cx="60" cy="60" r="55" />
+                                        <circle class="score-fill" cx="60" cy="60" r="55" id="scoreFill" />
+                                    </svg>
+                                    <div class="score-num" id="scoreNum">—</div>
+                                </div>
+                                <div class="score-title" id="scoreTitle">—</div>
+                                <div class="score-sub" id="scoreSub">—</div>
+                            </div>
+
+                            <div class="meta-card">
+                                <h4>تفاصيل الملف</h4>
+                                <div class="meta-row"><span>النوع</span><span id="metaType">—</span></div>
+                                <div class="meta-row"><span>المدة</span><span id="metaDuration">—</span></div>
+                                <div class="meta-row"><span>عدد البنود</span><span id="metaClauses">—</span></div>
+                            </div>
+
+                            <div class="sidebar-btns">
+                                <button class="btn-primary" id="downloadBtn">⬇ تحميل تقرير PDF</button>
+                                <button class="btn-outline" id="restartBtn">↩ تحليل جديد</button>
+                            </div>
+                        </div>
+
+                        <!-- Main Content -->
+                        <div class="dash-main">
+                            <div class="tab-nav">
+                                <button class="tab-btn active" data-tab="summary">📋 الملخص</button>
+                                <button class="tab-btn" data-tab="warnings">⚠️ المخاطر</button>
+                                <button class="tab-btn" data-tab="clauses">📌 البنود</button>
+                                <button class="tab-btn" data-tab="chat">🤖 اسأل AI</button>
+                            </div>
+
+                            <!-- Summary -->
+                            <div class="tab-pane active" id="pane-summary">
+                                <div class="summary-grid" id="summaryGrid"></div>
+                            </div>
+
+                            <!-- Warnings -->
+                            <div class="tab-pane" id="pane-warnings">
+                                <div id="warningsGrid"></div>
+                            </div>
+
+                            <!-- Clauses -->
+                            <div class="tab-pane" id="pane-clauses">
+                                <div id="clausesGrid"></div>
+                            </div>
+
+                            <!-- Chat -->
+                            <div class="tab-pane" id="pane-chat">
+                                <div class="chat-wrap">
+                                    <div class="chat-header-bar">
+                                        <span class="online-dot"></span>
+                                        مساعدك القانوني الذكي — يعرف عقدك كاملاً
+                                    </div>
+                                    <div class="chat-body" id="chatBody">
+                                        <div class="msg ai">
+                                            أهلاً! قرأت العقد بالكامل. اسألني عن أي شيء — الراتب، شروط الفسخ، الغرامات،
+                                            أو أي بند آخر.
+                                        </div>
+                                    </div>
+                                    <div class="chat-input-bar">
+                                        <button class="chat-send" id="sendBtn">➤</button>
+                                        <input type="text" id="chatInput" placeholder="مثلاً: هل يوجد شرط جزائي؟">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div><!-- /dash-main -->
+                    </div><!-- /dash-grid -->
+                </div><!-- /results-panel -->
+
+            </div><!-- /analyzer-box -->
+        </div>
+    </section>
+
+    <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+    <section class="section" id="how"
+        style="background: linear-gradient(180deg, transparent, rgba(15,32,64,0.3), transparent);">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">الطريقة</span>
+                <h2>ثلاث خطوات فقط</h2>
+            </div>
+            <div class="how-steps">
+                <div class="how-step">
+                    <div class="step-num">١</div>
+                    <h3>ارفع المستند</h3>
+                    <p>قم بتحميل العقد بصيغة PDF أو Word أو صورة. نظامنا يدعم أكثر من 15 صيغة.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">٢</div>
+                    <h3>التحليل الذكي</h3>
+                    <p>يقرأ الذكاء الاصطناعي كل كلمة، ويحدد البنود المهمة والمخاطر المحتملة.</p>
+                </div>
+                <div class="how-step">
+                    <div class="step-num">٣</div>
+                    <h3>احصل على تقريرك</h3>
+                    <p>تقرير شامل بالملخص والتحذيرات والتوصيات بلغة واضحة ومبسطة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FEATURES ═══════════════ -->
+    <section class="section features-bg" id="features">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">المميزات</span>
+                <h2>كل ما تحتاجه لحماية نفسك قانونياً</h2>
+                <p>نظام متكامل يجمع الذكاء الاصطناعي والخبرة القانونية</p>
+            </div>
+            <div class="features-grid">
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(212,175,55,0.1);color:var(--gold)">📄</div>
+                    <h3>ملخص تنفيذي شامل</h3>
+                    <p>موجز واضح لجميع البنود مع أبرز الحقوق والالتزامات لكل طرف.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(239,68,68,0.1);color:#f87171">⚠️</div>
+                    <h3>كشف البنود الخطيرة</h3>
+                    <p>تحديد فوري لأي بند قد يضر بمصالحك مع تفسير مبسط لكل خطر.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(59,130,246,0.1);color:#60a5fa">🤖</div>
+                    <h3>دردشة ذكية مع عقدك</h3>
+                    <p>اسأل أي سؤال قانوني عن عقدك واحصل على إجابة فورية ودقيقة.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(34,197,94,0.1);color:var(--safe)">✅</div>
+                    <h3>توصيات قابلة للتطبيق</h3>
+                    <p>مقترحات عملية لتعديل البنود الإشكالية وصياغات بديلة أكثر حمايةً.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(139,92,246,0.1);color:#a78bfa">🔒</div>
+                    <h3>خصوصية تامة</h3>
+                    <p>تشفير كامل. ملفاتك تُحلَّل ثم تُحذف فوراً، لا أحد يراها غيرك.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon" style="background:rgba(245,158,11,0.1);color:var(--warn)">📊</div>
+                    <h3>تقرير PDF احترافي</h3>
+                    <p>صدّر تقريرك بصيغة PDF أنيقة جاهزة للعرض على مستشارك القانوني.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ PRICING ═══════════════ -->
+    <section class="section" id="pricing">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">الأسعار</span>
+                <h2>باقات تناسب جميع الاحتياجات</h2>
+                <p>ابدأ مجاناً وارقَّ حسب حجم احتياجك القانوني</p>
+            </div>
+            <div class="pricing-grid">
+
+                <div class="pricing-card">
+                    <div class="plan-name">مجاني</div>
+                    <div class="plan-price">٠<sub> ريال/شهر</sub></div>
+                    <div class="plan-desc">للاستخدام الشخصي والتجربة</div>
+                    <ul class="plan-feats">
+                        <li><span class="ck">✓</span> تحليل عقدين مجاناً</li>
+                        <li><span class="ck">✓</span> ملخص أساسي للمخاطر</li>
+                        <li><span class="ck">✓</span> كشف البنود الخطيرة</li>
+                        <li class="dim"><span class="no">✗</span> تقرير PDF مفصل</li>
+                        <li class="dim"><span class="no">✗</span> دردشة AI</li>
+                    </ul>
+                    <a href="https://wa.me/966509567267" target="_blank" class="btn-plan ghost"
+                        style="text-decoration:none;">ابدأ الآن</a>
+                </div>
+
+                <div class="pricing-card best">
+                    <div class="best-badge">⭐ الأكثر طلباً</div>
+                    <div class="plan-name">احترافي</div>
+                    <div class="plan-price">٢٠٠<sub> ريال/شهر</sub></div>
+                    <div class="plan-desc">للشركات الصغيرة والمتوسطة</div>
+                    <ul class="plan-feats">
+                        <li><span class="ck">✓</span> تحليل ٣٠ عقداً شهرياً</li>
+                        <li><span class="ck">✓</span> ملخص تفصيلي متعمق</li>
+                        <li><span class="ck">✓</span> كشف مخاطر متقدم</li>
+                        <li><span class="ck">✓</span> تقرير PDF احترافي</li>
+                        <li><span class="ck">✓</span> دردشة AI غير محدودة</li>
+                    </ul>
+                    <a href="https://wa.me/966509567267" target="_blank" class="btn-plan solid"
+                        style="text-decoration:none;">اشترك الآن</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="plan-name">للشركات</div>
+                    <div class="plan-price">تواصل معنا</div>
+                    <div class="plan-desc">للمكاتب القانونية والشركات الكبرى والحاجة لاستخدامات مخصصة</div>
+                    <div style="flex-grow: 1;"></div>
+                    <a href="https://wa.me/966509567267" target="_blank" class="btn-plan ghost"
+                        style="text-decoration:none;">اطلب عرض سعر</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ FAQ ═══════════════ -->
+    <section class="section" id="faq" style="background: rgba(15,32,64,0.3);">
+        <div class="container">
+            <div class="section-head">
+                <span class="tag">الأسئلة الشائعة</span>
+                <h2>عندك استفسار؟</h2>
+                <p>إجابات لأكثر الأسئلة تكراراً حول منصة عقودك الذكي</p>
+            </div>
+
+            <div class="faq-list"
+                style="max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 1rem;">
+                <div class="faq-card"
+                    style="background: #122540; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--gold); font-size: 1.2rem;">هل التحليل يغني عن
+                        المحامي؟</h3>
+                    <p style="color: var(--text-mut); line-height: 1.6;">المنصة تستخدم كأداة مساعدة قوية لكشف المخاطر
+                        والبنود الخفية وتسريع الفهم، لكنها لا تُعدّ استشارة قانونية رسمية ولا تغني عن رأي المحامي المختص
+                        في القضايا المعقدة والمتشابكة.</p>
+                </div>
+
+                <div class="faq-card"
+                    style="background: #122540; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--gold); font-size: 1.2rem;">هل بياناتي وعقودي آمنة؟
+                    </h3>
+                    <p style="color: var(--text-mut); line-height: 1.6;">نعم، نحن نأخذ خصوصيتك بجدية تامة. يتم استخدام
+                        تشفير عالي الجودة أثناء النقل، ويتم مسح العقود فور الانتهاء من تحليلها. نحن لا نحتفظ بأي نُسخ من
+                        ملفاتك.</p>
+                </div>
+
+                <div class="faq-card"
+                    style="background: #122540; border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 1.5rem;">
+                    <h3 style="margin-bottom: 0.5rem; color: var(--gold); font-size: 1.2rem;">ما هي أنواع العقود
+                        المدعومة؟</h3>
+                    <p style="color: var(--text-mut); line-height: 1.6;">تدعم المنصة جميع أنواع العقود التجارية والمدنية
+                        (عقود عمل، عقود إيجار، شراكات، وساطة عقارية، مقاولات، إلخ) وتتم مرجعتها وفقاً لأحدث الأنظمة
+                        السعودية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ TERMS ═══════════════ -->
+    <section class="section" id="terms">
+        <div class="container" style="max-width: 800px; margin: 0 auto;">
+            <div class="section-head">
+                <span class="tag">قانوني</span>
+                <h2>الشروط والأحكام</h2>
+            </div>
+
+            <div class="terms-content"
+                style="background: #122540; border-radius: 16px; padding: 2.5rem; border: 1px solid rgba(255,255,255,0.05); color: var(--text-mut); line-height: 1.8;">
+                <ol style="padding-right: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                    <li><strong>طبيعة الخدمة:</strong> تقدم منصة "عقودك الذكي" خدمات التحليل الآلي المبدئي بالنصوص بناءً
+                        على نماذج لغوية، ولا تتحمل المنصة أو القائمون عليها أي مسؤولية قانونية عن القرارات المتخذة بناءً
+                        على هذا التحليل.</li>
+                    <li><strong>الاستخدام العادل:</strong> الباقة المجانية مخصصة للتجربة والاستخدام الشخصي المحدود جدًا.
+                        يحق للادارة حظر أي مستخدم يحاول التحايل على حدود الباقة بأي شكل.</li>
+                    <li><strong>السرية والخصوصية:</strong> يقر المستخدم بأن الملفات المرفوعة يتم معالجتها آلياً عبر
+                        خوادم طرف ثالث مُؤمّنة. رغم اتخاذ الإجراءات الأمنية، يتحمل المستخدم مسؤولية تنقيح (طمس)
+                        المعلومات الحساسة جداً قبل الرفع إذا دعت الحاجة.</li>
+                    <li><strong>التعديلات:</strong> نحتفظ بالحق في تعديل هذه الشروط في أي وقت، وسيتم إخطار المشتركين بأي
+                        تغيير جوهري.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════ CTA + FOOTER ═══════════════ -->
+    <section class="section footer-cta">
+        <div class="container">
+            <div class="cta-strip">
+                <h2>ابدأ حماية مصالحك القانونية اليوم</h2>
+                <p>انضم لآلاف الشركات والأفراد الذين يحللون عقودهم بثقة مع عقودك الذكي</p>
+                <div class="hero-btns">
+                    <a href="#analyzer" class="btn-primary" style="font-size:1rem;padding:0.75rem 2rem;">ابدأ مجاناً</a>
+                    <a href="#pricing" class="btn-outline" style="font-size:1rem;padding:0.75rem 2rem;">شاهد الباقات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>© ٢٠٢٦ عقودك الذكي — جميع الحقوق محفوظة</p>
+            <p style="margin-top:0.4rem;opacity:0.6">هذه المنصة أداة مساعدة ولا تُعدّ استشارة قانونية رسمية</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
